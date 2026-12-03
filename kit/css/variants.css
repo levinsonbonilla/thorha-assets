@@ -620,6 +620,19 @@ body.kit--dark .location-card h3, body.kit--dark .location-card h4, body.kit--da
 body.kit--dark .location-card-map-link, body.kit--dark .location-card a { color: var(--kit-accent); }
 body.kit--dark .time-toggle { border-color: var(--kit-line); }
 body.kit--dark .slot-chip { background: var(--kit-card); color: var(--kit-text); border-color: var(--kit-line); }
+/* modo oscuro: lo ELEGIDO del asistente de citas (hora, día, profesional, Mañana/Tarde, servicio, sede). Las reglas de arriba repintan esas piezas
+   con el fondo de tarjeta y, por especificidad, tapaban su estado seleccionado; además el primario (azul profundo) no se distingue sobre negro:
+   el acento sí. Ver thorha-claude/thorha-context/redisenio-plantillas-arquetipos/checklist.md (2026-12-02). */
+body.kit--dark .slot-chip.btn-success, body.kit--dark .slot-chip.btn-success:hover, body.kit--dark .slot-chip.btn-success:focus,
+body.kit--dark .time-toggle-btn.active { background: var(--kit-accent); color: #111; border-color: var(--kit-accent); font-weight: 700; }
+body.kit--dark .slot-chip-selected { outline-color: var(--kit-accent); }
+body.kit--dark .day-chip.selected, body.kit--dark .pro-pill.selected, body.kit--dark .booking-card.selected, body.kit--dark .location-card.selected {
+  border-color: var(--kit-accent); box-shadow: 0 0 0 2px var(--kit-accent); background: color-mix(in srgb, var(--kit-accent) 16%, var(--kit-card));
+}
+body.kit--dark .day-chip-num { color: var(--kit-accent); }
+body.kit--dark .day-chip.selected .day-chip-dow { color: var(--kit-text); }
+body.kit--dark .location-card.selected .location-card-btn { background: var(--kit-accent); color: #111; }
+body.kit--dark .kit-thumbs button.active { border-color: var(--kit-accent); }
 body.kit--dark .appt-badge-active, body.kit--dark .appt-badge-completed, body.kit--dark .appt-badge-rescheduled, body.kit--dark .appt-badge-cancelled, body.kit--dark .appt-badge-no-show, body.kit--dark .appt-badge-waitlisted, body.kit--dark .ord-badge { filter: brightness(.85) saturate(1.2); }
 body.kit--dark .wizard-card [class*="title"], body.kit--dark .wizard-card .step-title { color: var(--kit-accent); }
 
