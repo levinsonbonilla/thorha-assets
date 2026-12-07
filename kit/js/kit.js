@@ -46,7 +46,7 @@
   });
 })();
 
-/* Capa de menú de pantalla completa (encabezado «minimal»): abre/cierra con los botones [data-kit-menu-toggle] y con Escape. */
+/* Menú lateral del encabezado «minimal»: abre/cierra con los botones [data-kit-menu-toggle] y con Escape. */
 (function () {
   var overlay = document.getElementById('kitOverlay');
   if (!overlay) { return; }
@@ -59,5 +59,6 @@
   }
   toggles.forEach(function (b) { b.addEventListener('click', function () { set(!overlay.classList.contains('is-open')); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); } });
-  overlay.addEventListener('click', function (e) { if (e.target.closest('a')) { set(false); } });
+  // Un enlace del panel, o tocar la parte oscurecida (fuera del panel lateral), cierra el menú.
+  overlay.addEventListener('click', function (e) { if (e.target.closest('a') || e.target === overlay) { set(false); } });
 })();
