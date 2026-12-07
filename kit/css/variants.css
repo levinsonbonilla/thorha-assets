@@ -61,7 +61,8 @@ body.kit--head-rail .kit-rail__actions { flex-wrap: wrap; justify-content: flex-
   body.kit--head-rail .kit-rail__top { display: block; text-align: left; }
   body.kit--head-rail .kit-rail .navbar-brand { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; margin: 0 0 1.4rem; white-space: normal; }
   body.kit--head-rail .kit-rail .navbar-brand img { height: auto; max-height: 96px; max-width: 100%; }
-  body.kit--head-rail .kit-rail .navbar-brand .kit-brand { display: block !important; font-size: 1.5rem; line-height: 1.05; }
+  /* max-width/ellipsis: _auth_buttons recorta el nombre a 105–190px para las barras horizontales; en el riel vertical hay espacio (2026-12-06). */
+  body.kit--head-rail .kit-rail .navbar-brand .kit-brand { display: block !important; font-size: 1.5rem; line-height: 1.05; max-width: none; overflow: visible; white-space: normal; }
   body.kit--head-rail .kit-rail .navbar-toggler { display: none; }
   body.kit--head-rail .kit-rail__body { display: flex !important; flex-direction: column; flex: 1; padding: 0; }
   body.kit--head-rail .kit-menu { flex-direction: column; margin-bottom: auto; }
@@ -579,6 +580,14 @@ body.kit--dark .hs-section, body.kit--dark .hs-section--alt, body.kit--dark .lan
 body.kit--dark .hs-section--alt, body.kit--dark .landing-section--alt { background: color-mix(in srgb, var(--kit-surface) 92%, #fff); }
 body.kit--dark .hs-review { background: var(--kit-card); color: var(--kit-text); box-shadow: none; border: 1px solid var(--kit-line); }
 body.kit--dark .hs-trust__icon { background: var(--kit-card); color: var(--kit-accent); }
+/* Testimonios, preguntas frecuentes y «Nosotros»: _sections_styles les pone fondo #fff y texto var(--text) — en oscuro el texto es claro y
+   no se leía sobre la tarjeta blanca (barbería demo, 2026-12-06). */
+body.kit--dark .hs-testi__card, body.kit--dark .hs-faq__item { background: var(--kit-card); color: var(--kit-text); box-shadow: none; border: 1px solid var(--kit-line); }
+body.kit--dark .hs-testi__quote, body.kit--dark .hs-testi__who, body.kit--dark .hs-faq__q, body.kit--dark .hs-faq__a { color: var(--kit-text); }
+body.kit--dark .hs-testi__stars { color: var(--kit-line); }
+body.kit--dark .hs-faq__q::after { color: var(--kit-accent); }
+body.kit--dark .hs-about__text, body.kit--dark .hs-review__text, body.kit--dark .hs-review__title { color: var(--kit-text); }
+body.kit--dark .hs-review__meta, body.kit--dark .hs-team__bio { color: var(--kit-muted); }
 body.kit--dark .hs-trust, body.kit--dark .hs-title, body.kit--dark .hs-kicker, body.kit--dark .hs-muted, body.kit--dark .landing-title, body.kit--dark .landing-kicker { color: var(--kit-text); }
 body.kit--dark .hs-muted, body.kit--dark .landing-kicker, body.kit--dark .hs-kicker { color: var(--kit-muted); }
 body.kit--dark .hs-trust__item, body.kit--dark .hs-trust__item * { color: var(--kit-text); }

@@ -120,3 +120,59 @@ a { color: var(--t43-primary); }
 @keyframes t43progress { to { transform: scaleX(1); } }
 @media (max-width: 767px) { .t43-hero__nav { gap: 1rem; margin-top: 1.8rem; } .t43-hero__count { display: none; } .t43-hero__arrow { width: 40px; height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .t43-hero__slide, .t43-hero__slide .t43-hero__photo img { transition: none; } }
+
+/* ---------------------------------------------------------------------------------------------------------------------------------
+ * Más contenido en la portada (2026-12-06): numeración de bloques, Testimonios, Preguntas frecuentes y animaciones al hacer scroll.
+ * Una landing sin módulos ya recibía testimonios y preguntas, pero no los pintaba (demo «Ciclo Verde»: «falta más información»).
+ * --------------------------------------------------------------------------------------------------------------------------------- */
+.t43-head { max-width: 720px; margin-bottom: 2.8rem; }
+.t43-index { display: inline-flex; align-items: baseline; gap: .35rem; font-size: .8rem; letter-spacing: .16em; color: var(--t43-muted); margin-bottom: 1rem; font-variant-numeric: tabular-nums; }
+.t43-index b { font-size: 2.6rem; line-height: 1; letter-spacing: -.03em; font-weight: 800; color: var(--t43-accent); }
+.t43-band--ink .t43-index { color: rgba(255, 255, 255, .55); }
+.t43-body ul, .t43-body ol { padding-left: 1.2rem; margin: 0 0 1rem; }
+.t43-body li { margin-bottom: .45rem; }
+.t43-body li::marker { color: var(--t43-accent); font-weight: 700; }
+.t43-body strong { color: var(--t43-text); }
+.t43-band--ink .t43-body strong { color: #fff; }
+
+/* Testimonios: tarjetas con comillas grandes; la inicial del cliente en un círculo con el color de la marca. */
+.t43-testi__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem; }
+.t43-testi__card { position: relative; margin: 0; background: #fff; border-radius: 6px 36px 6px 6px; padding: 2.2rem 1.8rem 1.6rem; display: flex; flex-direction: column; gap: 1rem; box-shadow: 0 18px 40px -26px rgba(0, 0, 0, .45); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; }
+.t43-testi__card::before { content: "\201C"; position: absolute; top: -.35rem; right: 1.2rem; font: 800 5.5rem/1 Georgia, serif; color: color-mix(in srgb, var(--t43-accent) 55%, transparent); }
+.t43-testi__card:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -26px rgba(0, 0, 0, .5); }
+.t43-testi__stars { display: flex; gap: .2rem; font-size: .95rem; color: rgba(0, 0, 0, .15); }
+.t43-testi__stars .on { color: var(--t43-accent); }
+.t43-testi__quote { margin: 0; font-size: 1.05rem; line-height: 1.65; color: var(--t43-text); flex: 1; }
+.t43-testi__who { display: flex; align-items: center; gap: .8rem; padding-top: 1rem; border-top: 1px solid var(--t43-line); }
+.t43-testi__who strong { display: block; font-size: .95rem; color: var(--t43-text); }
+.t43-testi__who small { display: block; font-size: .8rem; color: var(--t43-muted); }
+.t43-testi__avatar { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(140deg, var(--t43-primary), var(--t43-secondary)); }
+
+/* Preguntas frecuentes: acordeón con <details>; el «+» gira y la respuesta se despliega con altura animada donde el navegador lo permite. */
+.t43-faq__item { border-bottom: 1px solid var(--t43-line); }
+.t43-faq__item:first-child { border-top: 1px solid var(--t43-line); }
+.t43-faq__q { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: 1.35rem 0; font-size: 1.15rem; font-weight: 700; color: var(--t43-text); }
+.t43-faq__q::-webkit-details-marker { display: none; }
+.t43-faq__q i { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--t43-line); color: var(--t43-primary); transition: transform .35s cubic-bezier(.2, .7, .2, 1), background .25s, color .25s, border-color .25s; }
+.t43-faq__q:hover i { border-color: var(--t43-accent); }
+.t43-faq__item[open] .t43-faq__q i { transform: rotate(135deg); background: var(--t43-accent); border-color: var(--t43-accent); color: #111; }
+.t43-faq__a { padding: 0 3.4rem 1.4rem 0; font-size: 1.05rem; line-height: 1.7; color: var(--t43-muted); }
+.t43-faq__a > *:last-child { margin-bottom: 0; }
+@supports (interpolate-size: allow-keywords) {
+  .t43-faq { interpolate-size: allow-keywords; }
+  .t43-faq__item::details-content { height: 0; overflow: clip; transition: height .4s cubic-bezier(.2, .7, .2, 1), content-visibility .4s allow-discrete; }
+  .t43-faq__item[open]::details-content { height: auto; }
+}
+
+/* Animaciones al hacer scroll: solo con la clase t43-anim (la pone el script de la portada si hay IntersectionObserver y no se pidió reducir
+   movimiento). Texto: sube y aparece; foto: se descubre de abajo hacia arriba; tarjetas: entran escalonadas según --t43-i. */
+.t43-anim [data-t43-reveal] { opacity: 0; transform: translateY(34px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--t43-i, 0) * 110ms); }
+.t43-anim [data-t43-reveal="photo"] { transform: none; opacity: 1; clip-path: inset(100% 0 0 0 round 6px 60px 6px 6px); transition: clip-path 1.1s cubic-bezier(.6, .05, .2, 1); }
+.t43-anim [data-t43-reveal="photo"] img { transform: scale(1.12); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
+.t43-anim [data-t43-reveal].is-in { opacity: 1; transform: none; }
+.t43-anim [data-t43-reveal="photo"].is-in { clip-path: inset(0 0 0 0 round 6px 60px 6px 6px); }
+.t43-anim [data-t43-reveal="photo"].is-in img { transform: none; }
+/* La malla de color de la portada se mueve muy despacio. */
+.t43-hero__mesh { animation: t43drift 18s ease-in-out infinite alternate; }
+@keyframes t43drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-3%, 2%, 0) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .t43-hero__mesh { animation: none; } }
