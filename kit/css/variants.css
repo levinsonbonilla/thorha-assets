@@ -751,3 +751,118 @@ body.kit--dark.kit--card-line .hs-team__card, body.kit--dark.kit--card-line .hs-
   .hs-team__name { font-size: 1rem; }
   .hs-team__book { font-size: .78rem; padding: 8px 12px; width: 100%; text-align: center; justify-content: center; }
 }
+
+/* ======================================================================================================
+ * FIRMA DE ABOGADOS (kit_counsel, 2026-12-14): tres piezas propias, sobrias. Primario = azul noche (barra, portada, títulos), secundario = café
+ * (franja de reserva, letra pequeña), acento = dorado (filetes y botón principal) y negro fijo `--counsel-ink` (franja superior, pie y velo de la portada).
+ * ====================================================================================================== */
+/* ---- COUNSEL (encabezado): franja de contacto + barra institucional ---- */
+body.kit--head-counsel .kit-header--counsel { position: sticky; top: 0; z-index: 1030; --nav-bg: var(--kit-primary); --nav-fg: #fff; --nav-dim: rgba(255, 255, 255, .76); }
+body.kit--head-counsel, body.kit--hero-court { --counsel-ink: #0b0c0f; }
+body.kit--head-counsel .kit-counsel__strip { background: var(--counsel-ink); font-size: .8rem; letter-spacing: .03em; }
+body.kit--head-counsel .kit-counsel__strip .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 34px; }
+body.kit--head-counsel .kit-counsel__contact, body.kit--head-counsel .kit-counsel__tools { display: flex; align-items: center; gap: 1.4rem; }
+body.kit--head-counsel .kit-counsel__contact a { display: inline-flex; align-items: center; gap: .45rem; color: rgba(255, 255, 255, .88); text-decoration: none; }
+body.kit--head-counsel .kit-counsel__contact a:hover { color: #fff; }
+body.kit--head-counsel .kit-counsel__contact i { color: var(--kit-accent); }
+body.kit--head-counsel .kit-counsel__strip .kit-lang a, body.kit--head-counsel .kit-counsel__strip .kit-lang span, body.kit--head-counsel .kit-counsel__strip .kit-currency select { color: #fff; font-size: .8rem; }
+body.kit--head-counsel .kit-counsel { padding: .7rem 0; border-bottom: 2px solid var(--kit-accent); }
+body.kit--head-counsel .kit-counsel .navbar-brand img { height: 52px; }
+body.kit--head-counsel .kit-counsel .navbar-brand .kit-brand { font-size: 1.45rem; }
+/* El logo suele traer el nombre: el texto al lado solo cabe en pantallas muy anchas. */
+@media (max-width: 1599.98px) { body.kit--head-counsel .kit-counsel .navbar-brand .kit-brand { display: none !important; } }
+body.kit--head-counsel .kit-menu { margin: 0 auto; gap: .3rem; }
+body.kit--head-counsel .kit-menu .nav-link { position: relative; font-size: 1rem; letter-spacing: .02em; padding: .55rem .8rem; white-space: nowrap; }
+body.kit--head-counsel .kit-menu .nav-link:hover, body.kit--head-counsel .kit-menu .nav-link.active { color: #fff; }
+body.kit--head-counsel .kit-menu .nav-link:not(.dropdown-toggle)::after { content: ''; position: absolute; left: .8rem; right: .8rem; bottom: .2rem; height: 1px; background: var(--kit-accent); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+body.kit--head-counsel .kit-menu .nav-link:hover::after, body.kit--head-counsel .kit-menu .nav-link.active::after { transform: scaleX(1); }
+body.kit--head-counsel .kit-counsel__right { display: flex; align-items: center; gap: .7rem; }
+body.kit--head-counsel .kit-counsel__cta:not(.kit-btn--dark):not(.kit-btn--outline) { background: transparent; color: var(--kit-accent); border: 1px solid var(--kit-accent); padding: .6rem 1.3rem; font-weight: 500; white-space: nowrap; }
+body.kit--head-counsel .kit-counsel__cta:not(.kit-btn--dark):not(.kit-btn--outline):hover { background: var(--kit-accent); color: #111; filter: none; }
+body.kit--head-counsel .kit-actions { flex-wrap: nowrap; }
+body.kit--head-counsel .kit-actions .kit-lang, body.kit--head-counsel .kit-actions .kit-currency { display: none !important; }
+@media (max-width: 1199.98px) { body.kit--head-counsel .kit-menu { margin: .6rem 0 .4rem; } body.kit--head-counsel .kit-counsel .navbar-collapse { border-top: 1px solid rgba(255, 255, 255, .16); margin-top: .6rem; } }
+@media (max-width: 575.98px) { body.kit--head-counsel .kit-counsel .navbar-brand img { height: 44px; } }
+/* el acceso queda discreto: un texto (el botón es «Agendar cita»); «Regístrate» está en la pantalla de inicio de sesión */
+body.kit--head-counsel .kit-actions .sf-authbtn--ghost, body.kit--head-counsel .kit-actions .sf-authbtn--ghost[data-sf-fg] { border: 0; border-radius: 0; background: none; color: rgba(255, 255, 255, .86); font-size: .95rem; font-weight: 400; padding: 0 .4rem; }
+body.kit--head-counsel .kit-actions .sf-authbtn--ghost:hover { color: var(--kit-accent); background: none; }
+body.kit--head-counsel .kit-actions .sf-authbtn--solid { display: none !important; }
+/* títulos de sección: filete corto debajo, como en un documento */
+body.kit--head-counsel .kit-title, body.kit--head-counsel .hs-title, body.kit--head-counsel .landing-title { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.12; color: var(--kit-primary); }
+body.kit--head-counsel .hs-head:not(.hs-head--split) .hs-title::after, body.kit--head-counsel .landing-title::after { content: ''; display: block; width: 64px; height: 2px; margin: 1rem auto 0; background: var(--kit-accent); }
+body.kit--head-counsel .kit-kicker, body.kit--head-counsel .hs-kicker, body.kit--head-counsel .landing-kicker { color: var(--kit-secondary); letter-spacing: .2em; font-size: .78rem; font-weight: 500; }
+body.kit--head-counsel .kit-hero-simple { background-color: var(--kit-primary); border-bottom: 2px solid var(--kit-accent); padding: 3.6rem 0; }
+/* la franja de confianza con un solo dato repetiría el teléfono que ya está en el encabezado */
+body.kit--head-counsel .hs-trust:has(li:only-child) { display: none; }
+body.kit--head-counsel .hs-trust__icon { border-radius: 0; background: transparent; box-shadow: none; border: 1px solid var(--kit-accent); color: var(--kit-secondary); }
+body.kit--head-counsel .hs-band { background: var(--kit-secondary); padding: 3rem 0; }
+body.kit--head-counsel .hs-band h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+body.kit--head-counsel .hs-btn, body.kit--head-counsel .landing-btn { border-radius: 0; text-transform: none; letter-spacing: .02em; font-family: var(--kit-font-body); }
+body.kit--head-counsel .hs-band .hs-btn { background: var(--kit-accent); color: #111; padding: .85rem 1.8rem; }
+body.kit--head-counsel .kit-footer { background: var(--counsel-ink); border-top: 2px solid var(--kit-accent); }
+body.kit--head-counsel .kit-footer h5 { font-size: 1.35rem; }
+body.kit--head-counsel .kit-footer a, body.kit--head-counsel .kit-footer p { opacity: .8; font-size: .95rem; }
+
+/* ---- COURT (portada) ---- */
+body.kit .kit-hero--court { background: var(--kit-primary); }
+body.kit .kit-hero--court .carousel-item { min-height: clamp(460px, 68vh, 660px); background: none; }
+body.kit .kit-hero--court .carousel-item::before { content: ''; inset: 0; z-index: 1; background: linear-gradient(0deg, color-mix(in srgb, var(--counsel-ink) 85%, transparent) 0%, transparent 45%), linear-gradient(90deg, var(--kit-primary) 0%, color-mix(in srgb, var(--kit-primary) 88%, transparent) 38%, color-mix(in srgb, var(--counsel-ink) 35%, transparent) 100%); }
+.kit-court__pic { position: absolute; inset: 0; background-size: cover; background-position: center; filter: saturate(.75); }
+.kit-court__wrap { position: relative; z-index: 2; min-height: clamp(460px, 68vh, 660px); display: flex; align-items: center; padding-block: 3.5rem; }
+.kit-court__body { max-width: 640px; padding-left: 1.8rem; border-left: 2px solid var(--kit-accent); }
+body.kit .kit-hero--court .kit-hero__kicker { color: var(--kit-accent); letter-spacing: .2em; font-size: .82rem; opacity: 1; }
+body.kit .kit-hero--court .kit-hero__title { color: #fff; font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.1; margin: .9rem 0 1.8rem; display: block; -webkit-line-clamp: unset; overflow: visible; text-wrap: balance; }
+.kit-court__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.kit-court__actions .kit-btn { padding: .85rem 1.7rem; font-size: 1rem; font-weight: 500; }
+body.kit .kit-court__alt.kit-btn--outline { color: #fff; border-color: rgba(255, 255, 255, .55); }
+body.kit .kit-court__alt.kit-btn--outline:hover { background: #fff; color: var(--kit-primary); border-color: #fff; }
+.kit-court__dots { justify-content: flex-end; margin: 0 clamp(1rem, 5vw, 5rem) 1.4rem; }
+.kit-court__dots [data-bs-target] { width: 34px; height: 2px; border: 0; background-color: var(--kit-accent); }
+@media (max-width: 767.98px) {
+  body.kit .kit-hero--court .carousel-item, .kit-court__wrap { min-height: 480px; }
+  body.kit .kit-hero--court .carousel-item::before { background: linear-gradient(0deg, var(--counsel-ink) 0%, color-mix(in srgb, var(--kit-primary) 82%, transparent) 55%); }
+  .kit-court__body { padding-left: 1.1rem; }
+}
+
+/* ---- PLAQUE (tarjetas): placa blanca de borde fino con filete del acento ---- */
+body.kit--card-plaque .service-card, body.kit--card-plaque .kit-product, body.kit--card-plaque .hs-team__card, body.kit--card-plaque .hs-location__card, body.kit--card-plaque .hs-testi__card, body.kit--card-plaque .hs-faq__item, body.kit--card-plaque .hs-review {
+  background: var(--kit-card); border: 1px solid color-mix(in srgb, var(--kit-secondary) 22%, transparent); border-radius: 0; box-shadow: none; transition: border-color .3s, box-shadow .3s;
+}
+body.kit--card-plaque .service-card:hover, body.kit--card-plaque .kit-product:hover, body.kit--card-plaque .hs-team__card:hover { border-color: var(--kit-accent); box-shadow: 0 18px 34px -24px color-mix(in srgb, var(--kit-primary) 70%, transparent); }
+body.kit--card-plaque .service-card-media { aspect-ratio: 16 / 9; height: auto; border-bottom: 2px solid var(--kit-accent); }
+body.kit--card-plaque .service-card-media img, body.kit--card-plaque .hs-team__photo img { filter: saturate(.8); }
+body.kit--card-plaque .service-card-body { padding: 1.4rem 1.5rem 1.5rem; }
+body.kit--card-plaque .service-card-name { font-size: 1.55rem; line-height: 1.15; color: var(--kit-primary); }
+body.kit--card-plaque .service-card-duration { color: var(--kit-secondary); font-size: .86rem; }
+body.kit--card-plaque .service-card-text { font-size: .98rem; color: color-mix(in srgb, var(--kit-text) 78%, transparent); }
+body.kit--card-plaque .service-card-link { color: var(--kit-secondary); font-weight: 500; font-size: .98rem; }
+body.kit--card-plaque .kit-product__pic { aspect-ratio: 4 / 3; border-bottom: 2px solid var(--kit-accent); }
+body.kit--card-plaque .kit-product__body { padding: 1rem 1.1rem 1.2rem; }
+body.kit--card-plaque .kit-product__name { font-family: var(--kit-font-head); font-size: 1.3rem; text-transform: none; color: var(--kit-primary); }
+body.kit--card-plaque .hs-team__photo { aspect-ratio: 1 / 1; border-bottom: 2px solid var(--kit-accent); }
+body.kit--card-plaque .hs-team__name { font-size: 1.5rem; color: var(--kit-primary); }
+body.kit--card-plaque .hs-team__tags { display: block; }
+body.kit--card-plaque .hs-team__tags li { display: inline; padding: 0; background: none; font-size: .86rem; color: var(--kit-secondary); }
+body.kit--card-plaque .hs-team__tags li:not(:last-child)::after { content: ' · '; color: var(--kit-accent); }
+body.kit--card-plaque .hs-testi__card { border-top: 2px solid var(--kit-accent); }
+body.kit--card-plaque .hs-testi__quote { font-family: var(--kit-font-head); font-size: 1.3rem; line-height: 1.35; }
+body.kit--card-plaque .hs-testi__stars .on { color: var(--kit-accent); }
+body.kit--card-plaque .hs-faq__q { font-size: 1.05rem; color: var(--kit-primary); }
+body.kit--card-plaque .hs-gallery__item, body.kit--card-plaque .hs-about__img img { border-radius: 0; }
+body.kit--card-plaque .hs-location__name { font-size: 1.7rem; color: var(--kit-primary); }
+/* galería con solo dos fotos: lado a lado, sin el hueco de la cuadrícula de cuatro columnas */
+body.kit--card-plaque .hs-gallery__grid:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(150px, 27vw, 380px); }
+body.kit--card-plaque .hs-gallery__grid:has(> :nth-child(2):last-child) .hs-gallery__item { grid-column: auto; grid-row: auto; }
+/* asistente de reserva: mismo fondo de la página y bordes rectos */
+body.kit--card-plaque .wizard-backdrop { background: transparent; }
+body.kit--card-plaque .wizard-backdrop :is(.wizard-card, .booking-wizard, .location-card) { border-radius: 0; }
+/* escritorio: cuatro profesionales en una sola fila (no tres y uno suelto) */
+@media (min-width: 1200px) { body.kit--card-plaque .hs-team__grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
+/* modo oscuro: el primario y el secundario son fondos; los textos pasan al claro de la paleta y al acento */
+body.kit--dark.kit--head-counsel .kit-header--counsel { --nav-bg: color-mix(in srgb, var(--kit-primary) 45%, var(--kit-surface)); --nav-fg: #fff; --nav-dim: rgba(255, 255, 255, .76); }
+body.kit--dark.kit--head-counsel .kit-title, body.kit--dark.kit--head-counsel .hs-title, body.kit--dark.kit--head-counsel .landing-title,
+body.kit--dark.kit--card-plaque .service-card-name, body.kit--dark.kit--card-plaque .hs-team__name, body.kit--dark.kit--card-plaque .hs-location__name, body.kit--dark.kit--card-plaque .hs-faq__q, body.kit--dark.kit--card-plaque .kit-product__name { color: var(--kit-text); }
+body.kit--dark.kit--head-counsel .kit-kicker, body.kit--dark.kit--head-counsel .hs-kicker, body.kit--dark.kit--head-counsel .landing-kicker, body.kit--dark.kit--head-counsel .hs-trust__icon,
+body.kit--dark.kit--card-plaque .service-card-duration, body.kit--dark.kit--card-plaque .service-card-link, body.kit--dark.kit--card-plaque .hs-team__tags li { color: var(--kit-accent); }
+body.kit--dark.kit--card-plaque .service-card, body.kit--dark.kit--card-plaque .kit-product, body.kit--dark.kit--card-plaque .hs-team__card, body.kit--dark.kit--card-plaque .hs-location__card, body.kit--dark.kit--card-plaque .hs-testi__card, body.kit--dark.kit--card-plaque .hs-faq__item { border-color: var(--kit-line); }
+body.kit--dark.kit--head-counsel .kit-counsel__cta:not(.kit-btn--dark):not(.kit-btn--outline):hover { color: #111; }
