@@ -787,6 +787,19 @@ body.kit--head-counsel .kit-actions .kit-lang, body.kit--head-counsel .kit-actio
 body.kit--head-counsel .kit-actions .sf-authbtn--ghost, body.kit--head-counsel .kit-actions .sf-authbtn--ghost[data-sf-fg] { border: 0; border-radius: 0; background: none; color: rgba(255, 255, 255, .86); font-size: .95rem; font-weight: 400; padding: 0 .4rem; }
 body.kit--head-counsel .kit-actions .sf-authbtn--ghost:hover { color: var(--kit-accent); background: none; }
 body.kit--head-counsel .kit-actions .sf-authbtn--solid { display: none !important; }
+/* Con tienda (buscar, favoritos, carrito) no cabe todo en una fila: entre 1200 y 1399 px el botón de agendar se va (sigue en el menú) y el
+   menú se compacta; en celular «Iniciar sesión» deja el lugar a los iconos (la barra ocupaba dos filas, 2026-12-16). */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  body.kit--head-counsel .kit-counsel:has(.kit-act) .kit-counsel__cta { display: none !important; }
+  body.kit--head-counsel .kit-counsel:has(.kit-act) .kit-menu .nav-link { padding-inline: .5rem; font-size: .94rem; }
+}
+@media (max-width: 575.98px) {
+  body.kit--head-counsel .kit-counsel:has(.kit-act) .kit-actions .sf-authbtn { display: none !important; }
+  body.kit--head-counsel .kit-counsel:has(.kit-act) .kit-actions { gap: .1rem; }
+}
+body.kit--head-counsel .kit-counsel > .container { flex-wrap: nowrap; }
+body.kit--head-counsel .kit-counsel .navbar-collapse { flex-basis: 100%; }
+@media (max-width: 1199.98px) { body.kit--head-counsel .kit-counsel > .container { flex-wrap: wrap; } body.kit--head-counsel .kit-counsel .navbar-brand { min-width: 0; flex: 0 1 auto; } body.kit--head-counsel .kit-counsel .navbar-brand img { max-width: 46vw; object-fit: contain; object-position: left; } }
 /* títulos de sección: filete corto debajo, como en un documento */
 body.kit--head-counsel .kit-title, body.kit--head-counsel .hs-title, body.kit--head-counsel .landing-title { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.12; color: var(--kit-primary); }
 body.kit--head-counsel .hs-head:not(.hs-head--split) .hs-title::after, body.kit--head-counsel .landing-title::after { content: ''; display: block; width: 64px; height: 2px; margin: 1rem auto 0; background: var(--kit-accent); }
