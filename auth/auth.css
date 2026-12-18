@@ -13,6 +13,14 @@
   --a-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --a-head: var(--a-font);
 }
+/* Paleta oscura del negocio (su texto es claro): el panel y los campos son claros, así que el texto pasa a oscuro y el fondo a uno claro
+   (antes el título y los textos salían color crema sobre blanco, ilegibles). Los colores de marca (botones, franjas) no cambian. */
+body.auth--dark {
+  --a-surface: #f5f6f8;
+  --a-text: #1c2430;
+  --a-muted: #5d6673;
+  --a-line: #d5d9df;
+}
 .auth-font--serif { --a-head: Georgia, "Times New Roman", serif; }
 .auth-font--rounded { --a-font: ui-rounded, "Nunito", "Trebuchet MS", system-ui, sans-serif; --a-head: var(--a-font); --a-radius: 14px; }
 
