@@ -261,14 +261,16 @@ html , body{
     float: left
 }
 .img-circle.profile_img {
-    width: 70%;
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
     background: #fff;
     margin-left: 15%;
     z-index: 1000;
     position: inherit;
-    margin-top: 10px;
-    border: 1px solid rgba(52, 73, 94, 0.44);
-    padding: 4px
+    margin-top: 19px;
+    border: 0;
+    padding: 2px
 }
 .profile_info {
     padding: 10px;
@@ -1788,7 +1790,8 @@ a.user-profile {
     width: 29px;
     height: 29px;
     border-radius: 50%;
-    margin-right: 10px
+    margin-right: 10px;
+    object-fit: cover
 }
 ul.top_profiles {
     height: 330px;
