@@ -1,0 +1,35 @@
+/* Tipografía elegida por el negocio (Plantillas > Fuentes) aplicada a las plantillas clásicas (theme_N) y a las pantallas de acceso.
+   Solo se carga cuando el negocio eligió una: sin elección, cada plantilla conserva la suya y esta hoja no existe en la página.
+   Variables (--sf-*): las escribe templates/e_commerce/shared/_typography.html.twig. Las recetas del kit no la usan: leen --kit-font-*. */
+html body {
+  --bs-body-font-family: var(--sf-body);
+  --bs-font-sans-serif: var(--sf-body);
+  --font-family: var(--sf-body);      /* theme_22 */
+  --t43-font: var(--sf-body);         /* theme_43 */
+  --a-font: var(--sf-body);           /* acceso (auth.css) */
+  --a-head: var(--sf-head);
+  font-family: var(--sf-body);
+}
+html body .tooltip, html body .popover, html body .site-heading { font-family: var(--sf-body); }
+
+/* Títulos y nombre del negocio (todas las plantillas clásicas + bloques compartidos de la portada). */
+html body :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6),
+html body :is(.landing-title, .service-card-name, .hs-team__name, .hs-location__name, .auth-brand__name, .font-alt),
+html body .navbar-brand, html body #mainNav .navbar-brand {
+  font-family: var(--sf-head); font-weight: var(--sf-weight); letter-spacing: var(--sf-track);
+}
+html body #mainNav { font-family: var(--sf-body); }
+
+/* theme_1 pone una familia «Poppins-*» en cada clase de texto: aquí van las mismas clases, separadas en títulos y texto. */
+html body :is(.mtext-103, .mtext-109, .mtext-111, .mtext-112, .mtext-113, .ltext-102, .ltext-103, .ltext-104, .ltext-105, .ltext-106, .ltext-107, .ltext-108, .ltext-109, .ltext-201, .ltext-202, .swal-title),
+html body .section-slide .slide-title, html body .section-categories-title, html body .category-card-name {
+  font-family: var(--sf-head); font-weight: var(--sf-weight); letter-spacing: var(--sf-track);
+}
+html body :is(.left-top-bar, .right-top-bar a, .sub-menu a, .sub-menu-m a, .header-cart-item-name, .header-cart-item-info, .header-cart-total, .swal-button, .swal-text, .table-shopping-cart td, .how-pagination1),
+html body :is(.stext-102, .stext-103, .stext-104, .stext-105, .stext-106, .stext-107, .stext-108, .stext-109, .stext-111, .stext-112, .stext-113, .stext-114, .stext-115, .stext-116, .stext-117, .mtext-105, .mtext-107, .mtext-108, .mtext-110, .ltext-101),
+html body :is(.wrap-search-header input, .caption-dots-slick1, .tab01 .nav-link, .section-slide .slide-text),
+html body .rs1-select2 :is(.select2-container .select2-selection--single .select2-selection__rendered, .select2-results__options, .select2-search--dropdown .select2-search__field),
+html body .icon-header-noti::after, html body .tooltip100::after, html body .label1::after, html body .label-new::after { font-family: var(--sf-body); }
+html body :is(.main-menu > li > a, .main-menu-m > li > a, .stext-101, .stext-110, .mtext-101, .mtext-104, .section-categories-kicker, .category-card-cta) { font-family: var(--sf-body); font-weight: 500; }
+html body :is(.mtext-102, .mtext-106) { font-family: var(--sf-body); font-weight: 600; }
+html body .stext-301, html body .table-shopping-cart .table_head th { font-family: var(--sf-body); font-weight: 700; }

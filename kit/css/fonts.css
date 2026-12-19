@@ -12,3 +12,18 @@
 @font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/dmsans-normal-400.woff2') format('woff2'); }
 @font-face { font-family: 'Bebas Neue'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/bebas-normal-400.woff2') format('woff2'); }
 @font-face { font-family: 'Syne'; font-style: normal; font-weight: 500 800; font-display: swap; src: url('../fonts/syne-normal-500.woff2') format('woff2'); }
+/* Fuentes que el negocio puede elegir en Plantillas > Fuentes (TypographyCatalog). El navegador solo descarga las que la página usa.
+   `size-adjust` empareja el tamaño visual: las manuscritas se ven pequeñas y Orbitron muy ancha con el mismo font-size. */
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('../fonts/montserrat-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/lora-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/sourcesans-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400 700; font-display: swap; size-adjust: 92%; src: url('../fonts/cinzel-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 400 700; font-display: swap; size-adjust: 120%; src: url('../fonts/caveat-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Dancing Script'; font-style: normal; font-weight: 400 700; font-display: swap; size-adjust: 112%; src: url('../fonts/dancing-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Fredoka'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/fredoka-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Abril Fatface'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/abril-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto Slab'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/robotoslab-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 400 800; font-display: swap; size-adjust: 82%; src: url('../fonts/orbitron-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Bodoni Moda'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/bodoni-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Quicksand'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/quicksand-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/fraunces-normal-400.woff2') format('woff2'); }
